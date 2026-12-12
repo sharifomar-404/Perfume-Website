@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' https://fonts.googleapis.com;
+                 font-src https://fonts.gstatic.com;
+                 img-src 'self';
+                 connect-src 'self';
+                 object-src 'none';
+                 base-uri 'self';
+                 form-action 'self'">
+  <meta name="description" content="Darat Al Misk is a portfolio demo of a perfume store. Products are not for sale.">
+  <title>Darat Al Misk | Perfume house</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Tajawal:wght@400;500&display=swap">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4 4"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/>
+      <circle cx="12" cy="13" r="3.5"/>
+    </symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 8h14l-1 12H6z"/>
+      <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.8 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.4 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M9 6v12M15 6v12"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M8 5l11 7-11 7z"/>
+    </symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 6l6 6-6 6"/>
+    </symbol>
+  </svg>
+
+  <p class="demo-bar" data-i18n="demoBar">Portfolio demo store. Products are not for sale.</p>
+
+  <div class="utility-bar">
+    <div class="utility-start">
+      <label class="visually-hidden" for="lang-select" data-i18n="langLabel">Language</label>
+      <select id="lang-select" class="lang-select">
+        <option value="en">English</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+      <span class="utility-divider" aria-hidden="true">|</span>
+      <span data-i18n="location">Saudi Arabia (SAR)</span>
+    </div>
+
+    <nav class="utility-links" aria-label="Help" data-i18n-label="helpNav">
+      <a href="about.html" data-i18n="aboutUs">About us</a>
+      <a href="stores.html" data-i18n="findStore">Find a store</a>
+      <a href="contact.html" data-i18n="contactUs">Contact us</a>
+    </nav>
+
+    <div class="utility-contact">
+      <a href="tel:+966120000000" dir="ltr">+966 12 000 0000</a>
+      <a href="mailto:hello@daratalmisk.example">hello@daratalmisk.example</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <button type="button" class="icon-btn menu-btn" id="menu-btn"
+            aria-label="Menu" aria-expanded="false" aria-controls="category-nav"
+            data-i18n-label="menu">
+      <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+    </button>
+
+    <a class="logo" href="index.html" data-i18n="brand">Darat Al Misk</a>
+
+    <form class="search" action="shop.html" method="get" role="search">
+      <label class="visually-hidden" for="search-input" data-i18n="searchLabel">Search the store</label>
+      <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+      <input type="search" id="search-input" name="q" maxlength="60" autocomplete="off"
+             placeholder="Search perfumes, notes or families" data-i18n-placeholder="searchPlaceholder">
+      <button type="button" class="icon-btn" id="barcode-btn" aria-label="Search by barcode" data-i18n-label="barcodeSearch">
+        <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="voice-btn" aria-label="Search by voice" data-i18n-label="voiceSearch" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      <a class="header-action" href="account.html">
+        <svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>
+        <span class="header-action-label" data-i18n="account">Account</span>
+      </a>
+      <a class="header-action" href="wishlist.html">
+        <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+        <span class="header-action-label" data-i18n="wishlist">Wishlist</span>
+        <span class="count" id="wish-count">0</span>
+      </a>
+      <button type="button" class="header-action" id="cart-btn" aria-haspopup="dialog" aria-controls="cart-panel">
+        <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+        <span class="header-action-label" data-i18n="cart">Cart</span>
+        <span class="count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="category-nav" id="category-nav" aria-label="Categories" data-i18n-label="categoriesNav">
+    <div class="nav-top">
+      <span class="nav-title" data-i18n="menu">Menu</span>
+      <button type="button" class="icon-btn" id="menu-close" aria-label="Close menu" data-i18n-label="closeMenu">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+
+    <ul class="category-list">
+      <li><a href="shop.html?tag=offer" data-i18n="navOffers">Offers</a></li>
+      <li><a href="shop.html?tag=new" data-i18n="navNew">New arrivals</a></li>
+      <li><a href="shop.html?tag=bestseller" data-i18n="navBest">Best sellers</a></li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-perfumes">
+          <span data-i18n="navPerfumes">Perfumes</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-perfumes" hidden>
+          <li><a href="shop.html?category=perfumes" data-i18n="allPerfumes">All perfumes</a></li>
+          <li><a href="shop.html?category=perfumes&amp;gender=men" data-i18n="men">Men</a></li>
+          <li><a href="shop.html?category=perfumes&amp;gender=women" data-i18n="women">Women</a></li>
+          <li><a href="shop.html?category=perfumes&amp;gender=unisex" data-i18n="unisex">Unisex</a></li>
+        </ul>
+      </li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-oud">
+          <span data-i18n="navOud">Oud &amp; incense</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-oud" hidden>
+          <li><a href="shop.html?category=oud" data-i18n="allOud">All oud &amp; incense</a></li>
+          <li><a href="shop.html?category=oud&amp;type=oud" data-i18n="oud">Oud</a></li>
+          <li><a href="shop.html?category=oud&amp;type=dukhoon" data-i18n="dukhoon">Dukhoon</a></li>
+          <li><a href="shop.html?category=oud&amp;type=mabsoos" data-i18n="mabsoos">Mabsoos</a></li>
+          <li><a href="shop.html?category=oud&amp;type=maamoul" data-i18n="maamoul">Maamoul</a></li>
+          <li><a href="shop.html?category=oud&amp;type=mabkhara" data-i18n="mabkhara">Mabkhara</a></li>
+        </ul>
+      </li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-gifts">
+          <span data-i18n="navGifts">Gifts</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-gifts" hidden>
+          <li><a href="shop.html?category=gifts" data-i18n="allGifts">All gifts</a></li>
+          <li><a href="shop.html?category=gifts&amp;for=him" data-i18n="forHim">For him</a></li>
+          <li><a href="shop.html?category=gifts&amp;for=her" data-i18n="forHer">For her</a></li>
+          <li><a href="shop.html?category=gifts&amp;for=wedding" data-i18n="wedding">Wedding gifts</a></li>
+        </ul>
+      </li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-oils">
+          <span data-i18n="navOils">Oils</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-oils" hidden>
+          <li><a href="shop.html?category=oils" data-i18n="allOils">All oils</a></li>
+          <li><a href="shop.html?category=oils&amp;type=dehn-oud" data-i18n="dehnOud">Dehn oud</a></li>
+          <li><a href="shop.html?category=oils&amp;type=perfume-oil" data-i18n="perfumeOils">Perfume oils</a></li>
+        </ul>
+      </li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-collections">
+          <span data-i18n="navCollections">Collections</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-collections" hidden>
+          <li><a href="shop.html?collection=classic" data-i18n="classic">Classic</a></li>
+          <li><a href="shop.html?collection=prestige" data-i18n="prestige">Prestige</a></li>
+          <li><a href="shop.html?collection=lady" data-i18n="lady">Lady</a></li>
+          <li><a href="shop.html?collection=woody" data-i18n="woody">Woody</a></li>
+        </ul>
+      </li>
+
+      <li class="has-menu">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-fresheners">
+          <span data-i18n="navFresheners">Fresheners</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </button>
+        <ul class="submenu" id="menu-fresheners" hidden>
+          <li><a href="shop.html?category=fresheners" data-i18n="allFresheners">All fresheners</a></li>
+          <li><a href="shop.html?category=fresheners&amp;type=air" data-i18n="airFresheners">Air fresheners</a></li>
+          <li><a href="shop.html?category=fresheners&amp;type=car" data-i18n="carFresheners">Car fresheners</a></li>
+          <li><a href="shop.html?category=fresheners&amp;type=diffuser" data-i18n="diffusers">Aroma diffusers</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="nav-extra">
+      <a href="about.html" data-i18n="aboutUs">About us</a>
+      <a href="stores.html" data-i18n="findStore">Find a store</a>
+      <a href="contact.html" data-i18n="contactUs">Contact us</a>
+      <a href="tel:+966120000000" dir="ltr">+966 12 000 0000</a>
+      <a href="mailto:hello@daratalmisk.example">hello@daratalmisk.example</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <h1 class="visually-hidden" data-i18n="homeTitle">Darat Al Misk perfume house</h1>
+
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured" data-i18n-label="featured">
+      <div class="hero-slides" id="hero-slides" aria-live="off">
+
+        <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" data-i18n-label="slide1Label">
+          <div class="hero-text">
+            <p class="eyebrow" data-i18n="slide1Eyebrow">New collection</p>
+            <h2 class="hero-title" data-i18n="slide1Title">White musk, warm amber</h2>
+            <p class="hero-copy" data-i18n="slide1Copy">New blends made for long Jeddah evenings.</p>
+            <a class="btn btn-primary" href="shop.html?tag=new" data-i18n="slide1Cta">Shop new arrivals</a>
+          </div>
+          <div class="hero-media">
+            <img src="assets/images/Hero-1.jpeg" alt="" width="1200" height="900">
+          </div>
+        </div>
+
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-i18n-label="slide2Label">
+          <div class="hero-text">
+            <p class="eyebrow" data-i18n="slide2Eyebrow">Oud &amp; incense</p>
+            <h2 class="hero-title" data-i18n="slide2Title">The scent of a Hijazi majlis</h2>
+            <p class="hero-copy" data-i18n="slide2Copy">Oud, dukhoon and maamoul, chosen with care for your home.</p>
+            <a class="btn btn-primary" href="shop.html?category=oud" data-i18n="slide2Cta">Explore oud &amp; incense</a>
+          </div>
+          <div class="hero-media">
+            <img src="assets/images/hero-2.webp" alt="" width="1200" height="900">
+          </div>
+        </div>
+
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-i18n-label="slide3Label">
+          <div class="hero-text">
+            <p class="eyebrow" data-i18n="slide3Eyebrow">Offers</p>
+            <h2 class="hero-title" data-i18n="slide3Title">Up to 20% off selected favourites</h2>
+            <p class="hero-copy" data-i18n="slide3Copy">A few house favourites, for a limited time.</p>
+            <a class="btn btn-primary" href="shop.html?tag=offer" data-i18n="slide3Cta">Shop offers</a>
+          </div>
+          <div class="hero-media">
+            <img src="assets/images/Hero-3 (2).jpeg" alt="" width="1200" height="900">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-controls">
+        <button type="button" class="icon-btn" id="hero-pause" aria-label="Pause slideshow" data-i18n-label="pauseSlides">
+          <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+        </button>
+        <button type="button" class="icon-btn hero-arrow" id="hero-prev" aria-label="Previous slide" data-i18n-label="prevSlide">
+          <svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg>
+        </button>
+        <div class="hero-dots">
+          <button type="button" class="hero-dot" aria-label="Slide 1" data-i18n-label="slideDot1" aria-current="true"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 2" data-i18n-label="slideDot2"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 3" data-i18n-label="slideDot3"></button>
+        </div>
+        <button type="button" class="icon-btn hero-arrow" id="hero-next" aria-label="Next slide" data-i18n-label="nextSlide">
+          <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-title">
+      <div class="section-head">
+        <h2 class="section-title" id="categories-title" data-i18n="shopByCategory">Shop by category</h2>
+      </div>
+
+      <ul class="category-cards">
+        <li>
+          <a class="category-card" href="shop.html?category=perfumes">
+            <span class="category-card-media">
+              <img class="img-pos-right" src="assets/images/perfumes.jpg" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navPerfumes">Perfumes</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="shop.html?category=oud">
+            <span class="category-card-media">
+              <img src="assets/images/oud.jpg" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navOud">Oud &amp; incense</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="shop.html?category=oils">
+            <span class="category-card-media">
+              <img class="img-pos-left" src="assets/images/oils.jpg" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navOils">Oils</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="shop.html?category=gifts">
+            <span class="category-card-media">
+              <img src="assets/images/gift.jpg" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navGifts">Gifts</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="#collections">
+            <span class="category-card-media">
+              <img src="assets/images/collection.avif" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navCollections">Collections</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="shop.html?category=fresheners">
+            <span class="category-card-media">
+              <img src="assets/images/freshners.jpg" alt="" width="600" height="750" loading="lazy">
+            </span>
+            <span class="category-card-name" data-i18n="navFresheners">Fresheners</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="best-title">
+      <div class="section-head">
+        <h2 class="section-title" id="best-title" data-i18n="navBest">Best sellers</h2>
+        <a class="section-link" href="shop.html?tag=bestseller"
+           data-i18n="viewAll" aria-label="View all best sellers" data-i18n-label="viewAllBest">View all</a>
+      </div>
+
+      <ul class="product-grid" data-product-list="bestseller" data-limit="4">
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+      </ul>
+    </section>
+     
+        <section class="section" aria-labelledby="offer-title">
+      <div class="offer-banner">
+        <div class="offer-media">
+          <img src="assets/images/Ward-taifi.jpeg" alt="" width="1200" height="800" loading="lazy">
+        </div>
+        <div class="offer-text">
+          <p class="eyebrow" data-i18n="offerEyebrow">This month</p>
+          <h2 class="section-title" id="offer-title" data-i18n="offerTitle">Taif rose, at a gentler price</h2>
+          <p class="offer-copy" data-i18n="offerCopy">Ward Taifi is on offer for a limited time.</p>
+          <a class="btn btn-primary" href="product.html?id=ward-taifi" data-i18n="offerCta">See Ward Taifi</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="section" aria-labelledby="new-title">
+      <div class="section-head">
+        <h2 class="section-title" id="new-title" data-i18n="navNew">New arrivals</h2>
+        <a class="section-link" href="shop.html?tag=new"
+           data-i18n="viewAll" aria-label="View all new arrivals" data-i18n-label="viewAllNew">View all</a>
+      </div>
+
+      <ul class="product-grid" data-product-list="new" data-limit="4">
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+        <li class="skeleton product-skeleton"></li>
+      </ul>
+    </section>
+
+        <section class="section collections" id="collections" aria-labelledby="collections-title">
+      <div class="section-head">
+        <h2 class="section-title" id="collections-title" data-i18n="navCollections">Collections</h2>
+      </div>
+      <p class="section-intro" data-i18n="collectionsIntro">Four families, each with its own character.</p>
+
+      <ul class="collection-list">
+        <li>
+          <a class="collection-row" href="shop.html?collection=classic">
+            <span class="collection-num" aria-hidden="true">01</span>
+            <span class="collection-name" data-i18n="classic">Classic</span>
+            <span class="collection-desc" data-i18n="classicDesc">Musk, rose and amber, the scents the house began with.</span>
+            <span class="collection-more" data-i18n="exploreCollection">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a class="collection-row" href="shop.html?collection=prestige">
+            <span class="collection-num" aria-hidden="true">02</span>
+            <span class="collection-name" data-i18n="prestige">Prestige</span>
+            <span class="collection-desc" data-i18n="prestigeDesc">Rare oud and saffron, blended in small batches.</span>
+            <span class="collection-more" data-i18n="exploreCollection">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a class="collection-row" href="shop.html?collection=lady">
+            <span class="collection-num" aria-hidden="true">03</span>
+            <span class="collection-name" data-i18n="lady">Lady</span>
+            <span class="collection-desc" data-i18n="ladyDesc">Soft florals and white musk, light enough for every day.</span>
+            <span class="collection-more" data-i18n="exploreCollection">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a class="collection-row" href="shop.html?collection=woody">
+            <span class="collection-num" aria-hidden="true">04</span>
+            <span class="collection-name" data-i18n="woody">Woody</span>
+            <span class="collection-desc" data-i18n="woodyDesc">Sandalwood, cedar and vetiver, dry and warm.</span>
+            <span class="collection-more" data-i18n="exploreCollection">Explore</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+        <section class="section" aria-labelledby="gifts-title">
+      <div class="split">
+        <div class="split-media">
+          <img src="assets/images/gift-2.jpeg" alt="" width="1000" height="1250" loading="lazy">
+        </div>
+        <div class="split-text">
+          <p class="eyebrow" data-i18n="giftEyebrow">Gift guide</p>
+          <h2 class="section-title" id="gifts-title" data-i18n="giftTitle">A gift that stays in the memory</h2>
+          <p class="split-copy" data-i18n="giftCopy">Choose who it is for, and browse scents picked for them.</p>
+
+          <ul class="gift-links">
+            <li>
+              <a href="shop.html?category=gifts&amp;for=him">
+                <span data-i18n="forHim">For him</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="shop.html?category=gifts&amp;for=her">
+                <span data-i18n="forHer">For her</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="shop.html?category=gifts&amp;for=wedding">
+                <span data-i18n="wedding">Wedding gifts</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+              </a>
+            </li>
+          </ul>
+
+          <a class="section-link" href="shop.html?category=gifts" data-i18n="allGifts">All gifts</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="section" aria-labelledby="story-title">
+      <div class="split split-reverse">
+        <div class="split-media">
+          <img src="assets/images/about.jpg" alt="" width="1000" height="1250" loading="lazy">
+        </div>
+        <div class="split-text">
+          <p class="eyebrow" data-i18n="ourStory">Our story</p>
+          <h2 class="section-title" id="story-title" data-i18n="storyTitle">A name taken from old Jeddah</h2>
+          <p class="split-copy" data-i18n="storyCopy1">Darat means house. We took the name from the coral-stone houses of Al Balad, where incense drifted through the rooms and guests left smelling of oud.</p>
+          <p class="split-copy" data-i18n="storyCopy2">Every blend starts with a few ingredients: musk, oud, rose and amber, mixed slowly and tested on skin before it reaches the shelf.</p>
+          <a class="btn btn-secondary" href="about.html" data-i18n="storyCta">Read our story</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="section" aria-labelledby="news-title">
+      <div class="newsletter">
+        <div class="newsletter-text">
+          <h2 class="section-title" id="news-title" data-i18n="newsTitle">Letters from the house</h2>
+          <p class="split-copy" data-i18n="newsCopy">New blends and seasonal offers, once a month.</p>
+        </div>
+
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="news-email" data-i18n="newsLabel">Email address</label>
+          <div class="newsletter-row">
+            <input type="email" id="news-email" required maxlength="254" autocomplete="email" dir="ltr">
+            <button type="submit" class="btn btn-primary" data-i18n="newsButton">Subscribe</button>
+          </div>
+          <p class="newsletter-note" data-i18n="newsNote">Demo form. Nothing is sent or saved.</p>
+          <p class="newsletter-status" id="news-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <section class="footer-col" aria-labelledby="footer-contact">
+        <h2 class="footer-title" id="footer-contact" data-i18n="contactUs">Contact us</h2>
+        <ul>
+          <li><a href="tel:+966120000000" dir="ltr">+966 12 000 0000</a></li>
+          <li><a href="mailto:hello@daratalmisk.example">hello@daratalmisk.example</a></li>
+          <li data-i18n="hours">Saturday to Thursday, 10 am to 11 pm. Friday, 4 pm to 11 pm</li>
+        </ul>
+      </section>
+
+      <nav class="footer-col" aria-labelledby="footer-store">
+        <h2 class="footer-title" id="footer-store" data-i18n="footerStore">Store</h2>
+        <ul>
+          <li><a href="shop.html?category=perfumes" data-i18n="navPerfumes">Perfumes</a></li>
+          <li><a href="shop.html?category=oud" data-i18n="navOud">Oud &amp; incense</a></li>
+          <li><a href="shop.html?category=gifts" data-i18n="navGifts">Gifts</a></li>
+          <li><a href="shop.html?category=fresheners" data-i18n="navFresheners">Fresheners</a></li>
+          <li><a href="shop.html?tag=new" data-i18n="navNew">New arrivals</a></li>
+          <li><a href="shop.html?tag=offer" data-i18n="navOffers">Offers</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-help">
+        <h2 class="footer-title" id="footer-help" data-i18n="footerHelp">Help</h2>
+        <ul>
+          <li><a href="contact.html" data-i18n="contactUs">Contact us</a></li>
+          <li><a href="faq.html" data-i18n="faq">FAQ</a></li>
+          <li><a href="shipping.html" data-i18n="shipping">Shipping and returns</a></li>
+          <li><a href="privacy.html" data-i18n="privacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="terms">Terms</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-about">
+        <h2 class="footer-title" id="footer-about" data-i18n="footerAbout">About Darat Al Misk</h2>
+        <ul>
+          <li><a href="about.html" data-i18n="ourStory">Our story</a></li>
+          <li><a href="stores.html" data-i18n="findStore">Find a store</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="payments">
+        <ul class="payment-list" aria-label="Payment methods" data-i18n-label="paymentsLabel">
+          <li><img src="assets/images/mada.png" alt="mada" width="52" height="32"></li>
+          <li><img src="assets/images/visa.png" alt="Visa" width="52" height="32"></li>
+          <li><img src="assets/images/master-card.webp" alt="Mastercard" width="52" height="32"></li>
+          <li><img src="assets/images/apple-pay.png" alt="Apple Pay" width="52" height="32"></li>
+          <li><img src="assets/images/tabby.png" alt="Tabby" width="52" height="32"></li>
+        </ul>
+        <p class="footer-note" data-i18n="paymentNote">Shown for design only. No payments are taken.</p>
+      </div>
+
+      <div class="social">
+        <p class="footer-note" data-i18n="socialTitle">Social media (demo, no accounts)</p>
+        <ul class="social-list">
+          <li><img src="assets/images/instagram.png" alt="Instagram" width="22" height="22"></li>
+          <li><img src="assets/images/x.png" alt="X" width="22" height="22"></li>
+          <li><img src="assets/images/tiktok.png" alt="TikTok" width="22" height="22"></li>
+          <li><img src="assets/images/snapchat.png" alt="Snapchat" width="22" height="22"></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="copyright">
+      &copy; 2026 <span data-i18n="brand">Darat Al Misk</span>.
+      <span data-i18n="portfolioBy">Portfolio demo by Omar Sharif.</span>
+    </p>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" data-i18n-label="backToTop" hidden>
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring-track" cx="24" cy="24" r="21"/>
+      <circle class="ring-progress" id="ring-progress" cx="24" cy="24" r="21"/>
+    </svg>
+    <svg class="icon to-top-arrow" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+  </button>
+
+  <dialog class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+    <div class="cart-inner">
+      <div class="cart-head">
+        <h2 class="cart-title" id="cart-title" data-i18n="yourCart">Your cart</h2>
+        <button type="button" class="icon-btn" id="cart-close" aria-label="Close cart" data-i18n-label="closeCart">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <div class="cart-body">
+        <div class="cart-empty" id="cart-empty">
+          <p data-i18n="cartEmpty">Your cart is empty.</p>
+          <a class="btn btn-primary" href="shop.html" data-i18n="startShopping">Start shopping</a>
+        </div>
+        <ul class="cart-items" id="cart-items"></ul>
+      </div>
+
+      <div class="cart-foot" id="cart-foot" hidden>
+        <div class="cart-total">
+          <span data-i18n="subtotal">Subtotal</span>
+          <span id="cart-subtotal">SAR 0</span>
+        </div>
+        <p class="cart-note" data-i18n="cartNote">Delivery is calculated at checkout.</p>
+        <a class="btn btn-primary btn-block" href="checkout.html" data-i18n="checkout">Checkout</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
